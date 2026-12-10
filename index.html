@@ -79,8 +79,53 @@ a{color:inherit}html{scroll-padding-top:72px;scroll-behavior:smooth}
 @media(max-width:900px){.nav{position:static}}
 </style>
 <nav class="nav" aria-label="أقسام الصفحة">
-  <a href="#dua">دعاء للمتوفى</a><a href="#quran">القرآن الكريم</a><a href="#azkar">أذكار الصباح والمساء</a><a href="#sebha">السبحة</a><a href="#hisn">حصن المسلم</a><a href="#videos">دروس ومحاضرات</a><a href="#library">المكتبة والدروس</a><a href="#ideas">أفكار صدقات</a>
+  <a href="#khat">بخط يده</a><a href="#dua">دعاء للمتوفى</a><a href="#quran">القرآن الكريم</a><a href="#azkar">أذكار الصباح والمساء</a><a href="#sebha">السبحة</a><a href="#hisn">حصن المسلم</a><a href="#videos">دروس ومحاضرات</a><a href="#library">المكتبة والدروس</a><a href="#ideas">أفكار صدقات</a>
 </nav>
+
+<style>
+.khat{background:#DCCFBD}
+.kg{columns:2 360px;column-gap:22px}
+.kc{break-inside:avoid;margin:0 0 22px;background:#f4eee6;border-radius:6px;overflow:hidden;box-shadow:0 1px 0 #c9b9a3,0 12px 28px -18px #21212166}
+.kc button.im{all:unset;display:block;cursor:zoom-in;position:relative;background:#e9dfd2}
+.kc button.im:focus-visible{outline:3px solid #A32829;outline-offset:-3px}
+.kc img{display:block;width:100%;height:auto}
+.kc .zm{position:absolute;inset-inline-end:10px;bottom:10px;background:#212121d9;color:#E9DFD2;font-size:13px;padding:4px 10px;border-radius:4px}
+.kb{padding:18px 20px 20px}
+.kt{display:inline-block;font-size:13px;font-weight:700;color:#A32829;margin-bottom:8px}
+.kb .tx{font:400 20px/2 Amiri,serif;color:#212121;margin:0}
+.kb .tx+.tx{margin-top:12px;padding-top:12px;border-top:1px solid #e0d4c3}
+.kb .src{display:block;font:500 14px "IBM Plex Sans Arabic",sans-serif;color:#7a6f63;margin-top:4px}
+.kb table{width:100%;border-collapse:collapse;font-size:15px;margin-top:4px}
+.kb th{font-size:13px;color:#7a6f63;font-weight:500;text-align:start;padding:6px 8px;border-bottom:2px solid #A32829}
+.kb td{padding:8px;border-bottom:1px solid #e0d4c3;vertical-align:top}
+.kb td:first-child{font-weight:700;white-space:nowrap}
+.kn{font-size:13px;color:#7a6f63;margin:10px 0 0}
+.forhim{margin-top:16px;background:#212121;color:#E9DFD2;border-radius:6px;padding:16px 18px;border-inline-start:4px solid #A32829}
+.forhim b{display:block;font-size:14px;color:#b3aa9f;margin-bottom:6px}
+.forhim p{margin:0;font:400 19px/2 Amiri,serif}
+#lb{border:0;padding:0;max-width:min(1100px,96vw);width:96vw;max-height:94vh;background:#161616;color:#E9DFD2;border-radius:6px}
+#lb::backdrop{background:#000c}
+#lb .lw{display:grid;grid-template-rows:auto minmax(0,1fr) auto;max-height:94vh}
+#lb .lt{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 10px;border-bottom:1px solid #2e2e2e}
+#lb .lt span{font-size:14px;color:#b3aa9f;padding-inline-start:6px}
+#lb .lt div{display:flex;gap:6px}
+#lb .lt button{font:inherit;min-width:44px;min-height:44px;background:#2b2b2b;color:#E9DFD2;border:0;border-radius:4px;cursor:pointer;font-size:18px}
+#lb .lt button:focus-visible{outline:2px solid #A32829}
+#lb .li{overflow:auto;display:grid;place-items:center;padding:10px;touch-action:pan-y pinch-zoom}
+#lb .li img{max-width:100%;max-height:72vh;height:auto;display:block}
+#lb .lx{padding:12px 18px 16px;font:400 18px/1.9 Amiri,serif;max-height:22vh;overflow:auto;border-top:1px solid #2e2e2e}
+@media(max-width:600px){.kb{padding:14px 14px 16px}.kb .tx{font-size:18px}.kb table{font-size:13px}.forhim p{font-size:17px}#lb .li img{max-height:62vh}}
+</style>
+<section class="band khat" id="khat" data-wm="بخط يده"><div class="wrap">
+  <h2>بخط يده</h2>
+  <p class="lead">آيات وأدعية وأحاديث كتبها الحاج بيده رحمه الله — اقرأها وادعُ له. اضغط على أي ورقة لتكبيرها.</p>
+  <div class="kg" id="kg"></div>
+</div></section>
+<dialog id="lb" aria-label="عرض الورقة مكبرة"><div class="lw">
+  <div class="lt"><span id="lbn"></span><div><button id="lbp" aria-label="السابق">→</button><button id="lbx" aria-label="إغلاق">✕</button><button id="lbf" aria-label="التالي">←</button></div></div>
+  <div class="li"><img id="lbi" alt=""></div>
+  <div class="lx" id="lbt"></div>
+</div></dialog>
 
 <style>
 .dua{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:clamp(20px,4vw,40px);font-family:Amiri,serif;font-size:clamp(20px,2.6vw,26px);line-height:2.1;text-align:center;position:relative}
@@ -432,6 +477,36 @@ document.getElementById('lib').innerHTML=LB.map(([t,d,u])=>`<a class="lk" href="
 /* أفكار */
 const ID=[['سقيا الماء','حفر بئر أو تركيب كولدير ماء في مسجد أو طريق.'],['مصحف في مسجد','وقف مصاحف يُقرأ فيها باسمه.'],['نشر العلم','مشاركة هذه الصفحة أو درس نافع — كل من ينتفع به في ميزانه.'],['إطعام الطعام','كفالة وجبات لأسرة محتاجة أو إفطار صائم.'],['كفالة يتيم','كفالة شهرية لطفل يتيم.'],['غرس شجرة','«ما من مسلم يغرس غرسًا… إلا كان له به صدقة».'],['بناء أو فرش مسجد','المساهمة في عمارة بيوت الله.'],['علاج مريض','المساهمة في دواء أو عملية لمحتاج.']];
 document.getElementById('idl').innerHTML=ID.map(([t,d])=>`<div class="idea"><b>${t}</b><span>${d}</span></div>`).join('');
+
+
+/* بخط يده */
+const K=[
+ {f:'dua-istiftah',t:'دعاء',x:[['باسمك اللهم وبحمدك، وتبارك اسمك، وتعالى جدّك، ولا إله غيرك.',''],['اللهم باعِد بيني وبين خطاياي كما باعدت بين المشرق والمغرب، اللهم نقّني من خطاياي كما يُنقّى الثوب الأبيض من الدنس، اللهم اغسلني من خطاياي بالماء والثلج والبَرَد.','']],
+  him:'اللهم باعِد بينه وبين خطاياه كما باعدت بين المشرق والمغرب، اللهم نقّه من خطاياه كما يُنقّى الثوب الأبيض من الدنس، اللهم اغسله من خطاياه بالماء والثلج والبَرَد.'},
+ {f:'ayat-ibrahim-maryam-baqara',t:'آيات قرآنية',x:[['﴿وَلَا تَحْسَبَنَّ اللَّهَ غَافِلًا عَمَّا يَعْمَلُ الظَّالِمُونَ ۚ إِنَّمَا يُؤَخِّرُهُمْ لِيَوْمٍ تَشْخَصُ فِيهِ الْأَبْصَارُ﴾','سورة إبراهيم — الآية ٤٢'],['﴿وَمَا كَانَ رَبُّكَ نَسِيًّا﴾','سورة مريم — الآية ٦٤'],['﴿إِنَّ اللَّهَ مَعَ الصَّابِرِينَ﴾','سورة البقرة — الآية ١٥٣']]},
+ {f:'anfal-33',t:'آية قرآنية',x:[['﴿وَمَا كَانَ اللَّهُ لِيُعَذِّبَهُمْ وَأَنتَ فِيهِمْ ۚ وَمَا كَانَ اللَّهُ مُعَذِّبَهُمْ وَهُمْ يَسْتَغْفِرُونَ﴾','سورة الأنفال — الآية ٣٣']]},
+ {f:'yasin',t:'آيات قرآنية',x:[['بسم الله الرحمن الرحيم — يس ﴿١﴾ وَالْقُرْآنِ الْحَكِيمِ ﴿٢﴾ إِنَّكَ لَمِنَ الْمُرْسَلِينَ ﴿٣﴾ عَلَىٰ صِرَاطٍ مُّسْتَقِيمٍ ﴿٤﴾ تَنزِيلَ الْعَزِيزِ الرَّحِيمِ ﴿٥﴾ لِتُنذِرَ قَوْمًا مَّا أُنذِرَ آبَاؤُهُمْ فَهُمْ غَافِلُونَ ﴿٦﴾ لَقَدْ حَقَّ الْقَوْلُ عَلَىٰ أَكْثَرِهِمْ فَهُمْ لَا يُؤْمِنُونَ ﴿٧﴾ إِنَّا جَعَلْنَا فِي أَعْنَاقِهِمْ أَغْلَالًا فَهِيَ إِلَى الْأَذْقَانِ فَهُم مُّقْمَحُونَ ﴿٨﴾ وَجَعَلْنَا مِن بَيْنِ أَيْدِيهِمْ سَدًّا وَمِنْ خَلْفِهِمْ سَدًّا فَأَغْشَيْنَاهُمْ فَهُمْ لَا يُبْصِرُونَ ﴿٩﴾ — صدق الله العظيم','سورة يس — الآيات ١ إلى ٩']]},
+ {f:'dua-wudu',t:'ما يُقال بعد الوضوء',x:[['اللهم اجعلني من التوابين واجعلني من المتطهرين، سبحانك اللهم وبحمدك، أشهد أن لا إله إلا أنت، أستغفرك وأتوب إليك.','']]},
+ {f:'hadith-shar-alnas',t:'حديث شريف',x:[['قال رسول الله ﷺ: «إن شرّ الناس عند الله منزلةً يوم القيامة من تركه الناس اتقاء شرّه».','متفق عليه']]},
+ {f:'ahadith',t:'أحاديث وحكم',x:[['قال رسول الله ﷺ: «ثلاثة لا تجاوز صلاتهم آذانهم: العبد الآبق حتى يرجع، وامرأة باتت وزوجها عليها ساخط، وإمام قوم وهم له كارهون».','رواه الترمذي'],['قال الإمام علي: لا تظلمنّ إذا ما كنت مقتدرًا، فالظلم ترجع عقباه إلى الندمِ — تنام عيناك والمظلوم منتبهٌ، يدعو عليك وعين الله لم تنمِ.',''],['دعاء ما بعد الوضوء: اللهم اجعلني من التوابين واجعلني من المتطهرين، سبحانك اللهم وبحمدك، أشهد أن لا إله إلا أنت، أستغفرك وأتوب إليك.',''],['قال رسول الله ﷺ: «المرء على دين خليله، فلينظر أحدكم من يُخالل».','رواه أبو داود والترمذي']]},
+ {f:'fadl-suwar',t:'جدول قراءة السور',tbl:[['يس','بعد الفجر','يقضي الله لك فيها جميع حوائجك في الدنيا والآخرة'],['الواقعة','بعد الظهر','يقيك الله فقر الدنيا والآخرة'],['الرحمن','بعد العصر','يرحم الله بها ضعفك'],['الدخان','بعد المغرب','يستغفر لك ٧٠ ألف ملك'],['الملك','بعد العشاء','يقيك الله عذاب القبر']]}
+];
+const kg=document.getElementById('kg');
+const kText=k=>k.tbl?k.tbl.map(r=>r.join(' — ')).join('\n'):k.x.map(([t,src])=>t+(src?' ('+src+')':'')).join('\n');
+kg.innerHTML=K.map((k,i)=>`<article class="kc"><button class="im" data-k="${i}" aria-label="تكبير: ${esc(k.t)}"><img loading="lazy" src="khat/${k.f}.jpg" alt="${esc(k.t)} بخط يد الحاج فوزي عبد الحميد"><span class="zm">تكبير</span></button><div class="kb"><span class="kt">${esc(k.t)}</span>${
+ k.tbl?`<table><thead><tr><th>السورة</th><th>وقت قراءتها</th><th>فضلها</th></tr></thead><tbody>${k.tbl.map(r=>`<tr>${r.map(c=>`<td>${esc(c)}</td>`).join('')}</tr>`).join('')}</tbody></table>`
+ :k.x.map(([t,src])=>`<p class="tx">${esc(t)}${src?`<span class="src">${esc(src)}</span>`:''}</p>`).join('')
+}${k.him?`<div class="forhim"><b>ادعُ له بها</b><p>${esc(k.him)}</p></div>`:''}</div></article>`).join('');
+const lb=document.getElementById('lb'),lbi=document.getElementById('lbi'),lbt=document.getElementById('lbt'),lbn=document.getElementById('lbn');let ki=0;
+const showK=i=>{ki=(i+K.length)%K.length;const k=K[ki];lbi.src='khat/'+k.f+'.jpg';lbi.alt=k.t;lbn.textContent=`${k.t} — ${(ki+1).toLocaleString('ar-EG')} من ${K.length.toLocaleString('ar-EG')}`;lbt.textContent=kText(k);lbt.style.whiteSpace='pre-line'};
+kg.addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(!b)return;showK(+b.dataset.k);try{lb.showModal()}catch(x){lb.setAttribute('open','')}});
+document.getElementById('lbx').addEventListener('click',()=>lb.close());
+document.getElementById('lbp').addEventListener('click',()=>showK(ki-1));
+document.getElementById('lbf').addEventListener('click',()=>showK(ki+1));
+lb.addEventListener('click',e=>{if(e.target===lb)lb.close()});
+lb.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')showK(ki+1);if(e.key==='ArrowRight')showK(ki-1)});
+let tx0=null;lb.addEventListener('touchstart',e=>{tx0=e.touches[0].clientX},{passive:true});
+lb.addEventListener('touchend',e=>{if(tx0==null)return;const d=e.changedTouches[0].clientX-tx0;if(Math.abs(d)>60)showK(ki+(d>0?1:-1));tx0=null});
 
 /* الإذاعة */
 const ra=document.getElementById('ra'),rp=document.getElementById('rp'),rsS=document.getElementById('rs'),rbox=document.getElementById('radio');
