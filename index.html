@@ -39,6 +39,11 @@ a{color:inherit}html{scroll-padding-top:72px;scroll-behavior:smooth}
 .lamp.b{animation-delay:-2s}.lamp.c{animation-delay:-4s}
 @keyframes sway{from{transform:rotate(-2.5deg)}to{transform:rotate(2.5deg)}}
 .glow{animation:gl 3s ease-in-out infinite alternate}@keyframes gl{from{opacity:.55}to{opacity:1}}
+.banner{display:block;width:100%;max-width:560px;height:auto;margin:20px auto 0;border-radius:16px;border:1px solid #d4b46a55}
+.player{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px 18px;margin:0 0 16px;display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px}
+.player b{color:var(--gold);font-size:17px;flex:1 1 180px}
+.player audio{flex:2 1 260px;width:100%;height:44px}
+.alt .player{background:#ffffff0d;border-color:#d4b46a33}.alt .player b{color:#e6c77a}
 </style>
 <header class="band hero">
   <svg class="sky" viewBox="0 0 560 230" aria-hidden="true">
@@ -68,6 +73,7 @@ a{color:inherit}html{scroll-padding-top:72px;scroll-behavior:smooth}
     <h1>المرحوم السيد فوزي عبد الحميد</h1>
     <p>أسكنه الله الفردوس الأعلى مع النبيين والصديقين والشهداء وحسن أولئك رفيقًا</p>
     <p style="color:#d4b46a">اللهم بلّغ ثواب ما نقرؤه ونسمعه من القرآن والذكر إلى روحه</p>
+    <img class="banner" src="https://sadakatalmohbeen.online/wp-content/uploads/2025/12/haja656554.png" alt="صدقة جارية عن المرحوم السيد فوزي عبد الحميد" onerror="this.remove()">
   </div>
 </header>
 
@@ -78,7 +84,7 @@ a{color:inherit}html{scroll-padding-top:72px;scroll-behavior:smooth}
 @media(max-width:900px){.nav{position:static}}
 </style>
 <nav class="nav" aria-label="أقسام الصفحة">
-  <a href="#dua">دعاء للمتوفى</a><a href="#quran">القرآن الكريم</a><a href="#azkar">أذكار الصباح والمساء</a><a href="#sebha">السبحة</a><a href="#hisn">حصن المسلم</a><a href="#library">المكتبة والدروس</a><a href="#ideas">أفكار صدقات</a>
+  <a href="#dua">دعاء للمتوفى</a><a href="#quran">القرآن الكريم</a><a href="#azkar">أذكار الصباح والمساء</a><a href="#sebha">السبحة</a><a href="#hisn">حصن المسلم</a><a href="#videos">دروس ومحاضرات</a><a href="#library">المكتبة والدروس</a><a href="#ideas">أفكار صدقات</a>
 </nav>
 
 <style>
@@ -93,6 +99,7 @@ a{color:inherit}html{scroll-padding-top:72px;scroll-behavior:smooth}
 <section class="band" id="dua"><div class="wrap">
   <h2>دعاء للمتوفى</h2>
   <p class="lead">ادعُ له بهذا الدعاء الوارد عن النبي ﷺ في صلاة الجنازة.</p>
+  <div class="player"><b>استمع لدعاء الميت</b><audio controls preload="none" src="https://sadakatalmohbeen.online/wp-content/uploads/2025/08/دعاء-الميت.mp3"></audio></div>
   <div class="dua">اللهم اغفر له وارحمه، وعافه واعفُ عنه، وأكرم نُزُله، ووسّع مُدخله، واغسله بالماء والثلج والبَرَد، ونقّه من الخطايا كما نقّيت الثوب الأبيض من الدنس، وأبدله دارًا خيرًا من داره، وأهلًا خيرًا من أهله، وأدخله الجنة، وأعذه من عذاب القبر ومن عذاب النار.</div>
   <div class="row"><button class="btn fill" id="amenBtn">آمين — دعوتُ له</button><span id="amen" aria-live="polite"></span></div>
 </div></section>
@@ -111,6 +118,15 @@ a{color:inherit}html{scroll-padding-top:72px;scroll-behavior:smooth}
 <section class="band alt" id="quran"><div class="wrap">
   <h2>القرآن الكريم</h2>
   <p class="lead">اقرأ وردك أو استمع، واجعل ثوابه هدية لروحه.</p>
+  <style>
+  .radio{display:flex;align-items:center;gap:18px;flex-wrap:wrap;justify-content:center;background:#ffffff0d;border:1px solid #d4b46a44;border-radius:22px;padding:20px;margin-bottom:28px}
+  .radio .pl{width:72px;height:72px;border-radius:50%;border:0;cursor:pointer;background:radial-gradient(circle at 35% 30%,#f3d993,#b8913f 60%,#7a5a1c);color:#0e2b25;font-size:26px;display:grid;place-items:center;box-shadow:0 6px 16px #0006}
+  .radio .pl:focus-visible{outline:3px solid #f6e7bf;outline-offset:4px}
+  .radio h3{font-size:24px;color:#f6e7bf}.radio small{color:#b9c6bf;font-size:15px}
+  .eq{display:inline-flex;gap:3px;height:18px;align-items:flex-end;margin-inline-start:8px;vertical-align:middle;visibility:hidden}.eq i{width:4px;background:#e6c77a;animation:eq .8s ease-in-out infinite alternate}.eq i:nth-child(2){animation-delay:-.3s}.eq i:nth-child(3){animation-delay:-.6s}
+  .on .eq{visibility:visible}@keyframes eq{from{height:4px}to{height:18px}}
+  </style>
+  <div class="radio" id="radio"><button class="pl" id="rp" aria-label="تشغيل إذاعة القرآن الكريم">▶</button><div><h3>إذاعة القرآن الكريم من القاهرة <span class="eq"><i></i><i></i><i></i></span></h3><small id="rs">بث مباشر — اضغط للاستماع</small></div><audio id="ra" preload="none"></audio></div>
   <p class="verse">﴿وَإِذَا قُرِئَ الْقُرْآنُ فَاسْتَمِعُوا لَهُ وَأَنصِتُوا لَعَلَّكُمْ تُرْحَمُونَ﴾<small>سورة الأعراف — الآية ٢٠٤</small></p>
   <div class="grid">
     <a class="lk" href="https://quran.com/ar/1"><b>اقرأ وردك اليومي</b><span>المصحف كاملًا مع التلاوة والتفسير</span></a>
@@ -139,6 +155,7 @@ a{color:inherit}html{scroll-padding-top:72px;scroll-behavior:smooth}
   <h2>أذكار الصباح والمساء</h2>
   <p class="lead">اضغط على العدّاد مع كل مرة تقولها، ويقلّ العدد حتى يكتمل الذكر.</p>
   <div class="tabs" role="tablist"><button class="btn" role="tab" data-t="m" aria-selected="true">أذكار الصباح</button><button class="btn" role="tab" data-t="e" aria-selected="false">أذكار المساء</button></div>
+  <div class="player" id="zaud"><b id="zat">استمع لأذكار الصباح — بصوت القارئ علاء عقل</b><audio controls preload="none" id="za"></audio></div>
   <div class="prog"><i id="pg"></i></div>
   <div id="zl"></div>
   <div class="row"><button class="btn" id="zr">ابدأ من جديد</button></div>
@@ -172,6 +189,25 @@ a{color:inherit}html{scroll-padding-top:72px;scroll-behavior:smooth}
   <p class="lead">أدعية وأذكار من الكتاب والسنة لكل أحوال اليوم، مع الاستماع.</p>
   <div class="chips" id="hl"></div>
   <div class="row more"><a class="btn fill" style="text-decoration:none;display:inline-flex;align-items:center" href="https://www.hisnmuslim.com/i/ar/1">تصفّح حصن المسلم كاملًا</a></div>
+</div></section>
+
+<style>
+.vt{display:flex;gap:6px;overflow-x:auto;margin-bottom:18px;scrollbar-width:none}
+.vt button{flex:none;min-height:42px;padding:8px 16px;font-size:15px}
+.vt button[aria-selected=true]{background:var(--gold);color:var(--bg)}
+.vg{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr));gap:14px}
+.v{position:relative;aspect-ratio:16/9;border-radius:14px;overflow:hidden;background:#000;border:1px solid var(--line)}
+.v button{all:unset;cursor:pointer;position:absolute;inset:0;display:block}
+.v img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .3s}
+.v button:hover img{transform:scale(1.05)}.v button:focus-visible{outline:3px solid var(--gold);outline-offset:-3px}
+.v button::after{content:"▶";position:absolute;inset:50% auto auto 50%;transform:translate(-50%,-50%);width:54px;height:54px;border-radius:50%;background:#000a;color:#fff;display:grid;place-items:center;font-size:20px;border:2px solid #fff8}
+.v iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+</style>
+<section class="band" id="videos"><div class="wrap">
+  <h2>دروس ومحاضرات</h2>
+  <p class="lead">اختر سلسلة واضغط على الفيديو لتشغيله هنا.</p>
+  <div class="vt" role="tablist" id="vt"></div>
+  <div class="vg" id="vg"></div>
 </div></section>
 
 <section class="band alt" id="library"><div class="wrap">
@@ -264,9 +300,6 @@ const LB=[
  ['المكتبة الإسلامية','آلاف الكتب الشرعية — إسلام ويب','https://islamweb.net/ar/library/'],
  ['أكاديمية تعلّم الإسلام','دراسة شرعية منهجية مع اختبارات','https://learningislam.com'],
  ['الأربعون النووية','شرح الأحاديث الأربعين',yt('شرح الأربعين النووية')],
- ['قصص الأنبياء','دروس مرئية','  '+yt('قصص الأنبياء نبيل العوضي')],
- ['سير الصحابة','سلسلة مرئية عن حياة الصحابة','  '+yt('قصص الصحابة سلسلة كاملة')],
- ['دروس عن الصدقة','فضل الصدقة والصدقة الجارية','  '+yt('فضل الصدقة الجارية درس')],
  ['الدعوة للصم والبكم','ساهم في إيصال الدين بلغة الإشارة','https://www.islamweb.net/ar/deaf/']
 ];
 document.getElementById('lib').innerHTML=LB.map(([t,d,u])=>`<a class="lk" href="${esc(u.trim())}"><b>${t}</b><span>${d}</span></a>`).join('');
@@ -274,6 +307,36 @@ document.getElementById('lib').innerHTML=LB.map(([t,d,u])=>`<a class="lk" href="
 /* أفكار */
 const ID=[['سقيا الماء','حفر بئر أو تركيب كولدير ماء في مسجد أو طريق.'],['مصحف في مسجد','وقف مصاحف يُقرأ فيها باسمه.'],['نشر العلم','مشاركة هذه الصفحة أو درس نافع — كل من ينتفع به في ميزانه.'],['إطعام الطعام','كفالة وجبات لأسرة محتاجة أو إفطار صائم.'],['كفالة يتيم','كفالة شهرية لطفل يتيم.'],['غرس شجرة','«ما من مسلم يغرس غرسًا… إلا كان له به صدقة».'],['بناء أو فرش مسجد','المساهمة في عمارة بيوت الله.'],['علاج مريض','المساهمة في دواء أو عملية لمحتاج.']];
 document.getElementById('idl').innerHTML=ID.map(([t,d])=>`<div class="idea"><b>${t}</b><span>${d}</span></div>`).join('');
+
+/* الإذاعة */
+const ra=document.getElementById('ra'),rp=document.getElementById('rp'),rsS=document.getElementById('rs'),rbox=document.getElementById('radio');
+const STREAM='https://stream.radiojar.com/8s5u5tpdtwzuv';
+rp.addEventListener('click',async()=>{
+ if(ra.paused){ra.src=STREAM+'?t='+Date.now();rsS.textContent='جارٍ الاتصال…';try{await ra.play();rp.textContent='❚❚';rp.setAttribute('aria-label','إيقاف');rbox.classList.add('on');rsS.textContent='تستمع الآن — بث مباشر'}catch(e){rsS.textContent='تعذّر التشغيل، حاول مرة أخرى'}}
+ else{ra.pause();ra.removeAttribute('src');ra.load();rp.textContent='▶';rp.setAttribute('aria-label','تشغيل إذاعة القرآن الكريم');rbox.classList.remove('on');rsS.textContent='بث مباشر — اضغط للاستماع'}});
+
+/* صوت الأذكار */
+const ZA={m:['https://sadakatalmohbeen.online/wp-content/uploads/2025/11/اذكار-الصباح-كامله-بصوت-علاء-عقل.mp3','استمع لأذكار الصباح — بصوت القارئ علاء عقل'],e:['https://sadakatalmohbeen.online/wp-content/uploads/2025/11/أذكار-المساء-بصوت-القارئ-علاء-عقل.mp3','استمع لأذكار المساء — بصوت القارئ علاء عقل']};
+const za=document.getElementById('za'),zat=document.getElementById('zat');
+const setZA=()=>{const [u,t]=ZA[tab];if(za.dataset.t!==tab){za.pause();za.src=u;za.dataset.t=tab;zat.textContent=t}};
+document.querySelectorAll('.tabs button').forEach(b=>b.addEventListener('click',setZA));setZA();
+/* لا يعمل الراديو والأذكار معًا */
+document.addEventListener('play',e=>{document.querySelectorAll('audio').forEach(a=>{if(a!==e.target&&!a.paused){a.pause();if(a===ra){ra.removeAttribute('src');ra.load();rp.textContent='▶';rbox.classList.remove('on');rsS.textContent='بث مباشر — اضغط للاستماع'}}})},true);
+
+/* الفيديوهات */
+const V=[
+ ['دروس في الصدقة الجارية','YkRVGClI5o0 nmgTFwwYD5E w-wd5c19kTw oAlDsoGQXJE ZeRx1svnXL4 D2Pwo03Dy5Y O5SY8D7FOOs nyny33arOLk a_dDrRZlMNo UKkWbX9LjEw fXli-Kp1d-A rfhYhjMv6i8 T2FfoCc1hGw'],
+ ['قصص الأنبياء','pB7uZzu2dLI 8UTKSiLnL7o MLuVgXMFAJs 8fAUzFl5eRI 8HOQIKt3uUQ JifgWr2Xo0M RJpQo78JvT8 DdPCewixmUk AS0SIybXFGg ZBYdoe5fNa4 I1dUAtzk5gM FTPhkGxAA3g'],
+ ['سلسلة الصحابة','JMsYkUUEJRs 0Hk--iSiRIw VHC7QVxfIqU GhdByhVK4JU 34ldeyzzTcY si5N-g3Pe-I nSuv0riAcOk WHCkALqoR0M 2SorzkAR_l0'],
+ ['الاستعداد لرمضان','AvBHAcHGA7M ElnASb1chE4 BNAqjW1KGRM WsOaSt2tPFs vtc-kuBV9p0 sVGGAf7FFKU 4MVpLC3RTQA o-wleyTA7EA nk-EaT5PIm4 i1oL0f2fwzM'],
+ ['برنامج النداء','Uae6XGYc1G4 GVjTEiGOGRc 47kcxB0cNdQ -u7Q83lcxI0 WWHSnqCsDKA i-Q0t-jUAU0 EyPF2l7NMxY JgxyL1J5JsE J7XrYJ4p-Z8 mGByZsYgOUE']
+];
+const vt=document.getElementById('vt'),vg=document.getElementById('vg');
+vt.innerHTML=V.map(([t],i)=>`<button class="btn" role="tab" data-v="${i}" aria-selected="${i===0}">${t}</button>`).join('');
+const rv=i=>{vg.innerHTML=V[i][1].split(' ').map((id,k)=>`<div class="v"><button data-id="${id}" aria-label="${V[i][0]} — الحلقة ${k+1}"><img loading="lazy" src="https://i.ytimg.com/vi/${id}/hqdefault.jpg" alt=""></button></div>`).join('')};
+vt.addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(!b)return;vt.querySelectorAll('button').forEach(x=>x.setAttribute('aria-selected',x===b));rv(+b.dataset.v)});
+vg.addEventListener('click',e=>{const b=e.target.closest('[data-id]');if(!b)return;b.parentElement.innerHTML=`<iframe src="https://www.youtube-nocookie.com/embed/${b.dataset.id}?autoplay=1&rel=0" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen title="فيديو"></iframe>`});
+rv(0);
 
 /* مشاركة */
 document.getElementById('cp').addEventListener('click',async()=>{const s=document.getElementById('shr');const u=location.href.split('#')[0];
