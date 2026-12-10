@@ -68,7 +68,7 @@ a{color:inherit}html{scroll-padding-top:72px;scroll-behavior:smooth}
     </figure>
   </div>
   <div class="giant" aria-hidden="true"><span>صدقة جارية</span>
-    <svg class="swash" viewBox="0 0 600 160" preserveAspectRatio="none"><path d="M10 120C120 40 190 150 290 80S470 10 590 60" fill="none" stroke="#A32829" stroke-width="7" stroke-linecap="round"/></svg>
+    <svg class="swash" viewBox="0 0 600 160" preserveAspectRatio="none"><path d="M10 110C140 60 230 140 330 90S500 40 590 70" fill="none" stroke="#A32829" stroke-width="5" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg>
   </div>
 </header>
 
@@ -356,6 +356,13 @@ footer.ft .btn.fill:not(.wa){background:#E9DFD2;border-color:#E9DFD2;color:#2121
  .go{width:100%;justify-content:center}
  .giant{height:19vw}.giant span{font-size:19.5vw}
 }
+</style>
+<style>
+/* كلمة صدقة جارية: كاملة وواضحة، والتوقيع الأحمر تحتها */
+.giant,.giant[aria-hidden]{height:auto!important;overflow:visible;padding:clamp(8px,2vw,24px) 16px clamp(28px,4vw,52px);text-align:center;border-top:1px solid #333;margin:0 max(5vw,16px)}
+.giant span{position:static!important;display:block;font:700 clamp(60px,11vw,150px)/1.35 "IBM Plex Sans Arabic",sans-serif!important;color:#E9DFD2;white-space:nowrap}
+.swash{position:static!important;display:block;width:min(560px,62%)!important;height:clamp(22px,3.4vw,44px)!important;margin:-.15em auto 0;transform:rotate(-2deg)!important}
+@media(max-width:760px){.giant span{font-size:17vw!important}.swash{width:70%!important}}
 </style>
 <script>
 {
