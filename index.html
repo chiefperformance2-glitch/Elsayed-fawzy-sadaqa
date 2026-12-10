@@ -2,7 +2,15 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#212121">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="صدقة جارية">
+<meta property="og:title" content="صدقة جارية عن المرحوم السيد فوزي عبد الحميد">
+<meta property="og:description" content="اقرأ واستمع للقرآن والأذكار وادعُ له — ولك مثل أجره بإذن الله">
 <title>صدقة جارية — السيد فوزي عبد الحميد</title>
 <meta name="claude:search" content="صفحة صدقة جارية لروح المرحوم السيد فوزي عبد الحميد، فيها دعاء للميت وأذكار الصباح والمساء بعدّاد، وسبحة إلكترونية، وروابط لقراءة القرآن والاستماع له والإذاعات، ومكتبة تفسير وحديث ودروس. تصميم عربي هادئ بألوان داكنة وذهبية، يشبه صفحات الصدقة الجارية الإلكترونية التي تُرسل على واتساب.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -217,7 +225,7 @@ footer p{font-family:Amiri,serif;font-size:22px;color:#E9DFD2;max-width:40ch;mar
 </style>
 <footer class="band red">
   <p>اللهم اجعل قبره روضة من رياض الجنة، واجمعنا به في مستقر رحمتك. ولا تنسوه من صالح دعائكم.</p>
-  <div class="row"><button class="btn fill" id="cp">انسخ رابط الصفحة وشاركها</button></div>
+  <div class="row"><a class="btn fill wa" id="wa" href="#" target="_blank" rel="noopener">شارك على واتساب</a><button class="btn fill" id="cp">انسخ الرابط</button></div>
   <div id="shr" aria-live="polite"></div>
 </footer>
 
@@ -257,6 +265,49 @@ h2::after{width:72px;height:5px;margin-top:14px}
 @keyframes draw{to{stroke-dashoffset:0}}
 footer.red p{color:#E9DFD2}footer.red .btn.fill{background:#212121;border-color:#212121}footer.red #shr{color:#f1d5cf}
 </style>
+<style>
+/* الموبايل */
+html{-webkit-text-size-adjust:100%}
+button,.zk,.btn,.lk,.chips a{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.zk{cursor:pointer;user-select:none;-webkit-user-select:none}
+.zk:active{transform:scale(.99)}
+.nav{position:sticky;top:0;padding-top:max(8px,env(safe-area-inset-top))}
+.btn.wa,footer.red .btn.wa{background:#1f8f4e;border-color:#1f8f4e;text-decoration:none;display:inline-flex;align-items:center}
+footer{padding-bottom:max(40px,env(safe-area-inset-bottom))}
+@media(max-width:600px){
+ body{font-size:16px}
+ .band{padding:40px 16px}
+ .band[data-wm]::before{font-size:34vw}
+ h2{font-size:32px}h2::after{width:48px;height:4px;margin-top:10px}
+ .lead{font-size:15px;margin-bottom:18px}
+ .hin{padding:44px 18px 14px}
+ .hero h1{font-size:44px}
+ .hero p{font-size:15px}.hero .hl{font-size:15px;padding:8px 14px}
+ .giant{height:21vw}.giant span{font-size:19.5vw}
+ .nav{gap:2px;padding-inline:8px}.nav a{padding:6px 12px;font-size:14px}
+ .dua{font-size:19px;line-height:2;padding:20px 16px}
+ .player{padding:12px}.player b{font-size:15px}
+ .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+ .lk{padding:14px 12px;min-height:96px}.lk b{font-size:15px}.lk span{font-size:13px}
+ .radio{padding:16px;gap:14px;justify-content:flex-start;flex-wrap:nowrap}.radio .pl{flex:none;width:60px;height:60px;font-size:22px}.radio h3{font-size:18px}.radio small{font-size:13px}
+ .verse{font-size:22px}
+ .tabs button{max-width:none}
+ .zk{grid-template-columns:minmax(0,1fr) auto;gap:12px;padding:14px}
+ .zk p{font-size:18px;line-height:1.9}
+ .cnt{width:58px;height:58px;font-size:18px;justify-self:auto}.cnt small{font-size:11px}
+ .beads{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+ .bd{padding:16px 8px}.bd h3{font-size:17px;min-height:2.6em;display:grid;place-items:center}
+ .red .bd .n{font-size:48px;margin:4px 0}
+ .tap{width:92px;height:92px;font-size:16px}
+ .chips{gap:6px}.chips a{font-size:14px;padding:6px 12px;min-height:38px}
+ .vt button{padding:6px 12px;font-size:14px;min-height:38px}
+ .vg{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ .v button::after{width:40px;height:40px;font-size:15px}
+ .ideas{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.idea{padding:14px 12px}.idea b{font-size:16px}.idea span{font-size:13px}
+ footer p{font-size:20px}
+ .row .btn{flex:1 1 140px;justify-content:center}
+}
+</style>
 <script>
 {
 const ls={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
@@ -290,7 +341,7 @@ const rz=()=>{const L=Z[tab],s=st[tab];let done=0,all=0;
  zl.innerHTML=L.map(([t,n,lb],i)=>{const c=s[i]||0,left=n-c;all+=n;done+=Math.min(c,n);
   return `<div class="zk${left<=0?' done':''}"><p>${lb?`<em>${esc(lb)}</em>`:''}${esc(t)}</p><button class="cnt" data-i="${i}" aria-label="عدّ — المتبقي ${left}">${left<=0?'✓':left.toLocaleString('ar-EG')}<small>${left<=0?'تم':'مرة'}</small></button></div>`}).join('');
  pg.style.width=(done/all*100)+'%'};
-zl.addEventListener('click',e=>{const b=e.target.closest('.cnt');if(!b)return;const i=b.dataset.i,n=Z[tab][i][1];const c=st[tab][i]||0;if(c>=n)return;st[tab][i]=c+1;ls.set('fz-zk',st);rz()});
+zl.addEventListener('click',e=>{const z=e.target.closest('.zk');if(!z)return;const b=z.querySelector('.cnt');const i=b.dataset.i,n=Z[tab][i][1];const c=st[tab][i]||0;if(c>=n)return;st[tab][i]=c+1;ls.set('fz-zk',st);try{navigator.vibrate&&navigator.vibrate(12)}catch(x){}rz()});
 document.querySelectorAll('.tabs button').forEach(b=>b.addEventListener('click',()=>{tab=b.dataset.t;document.querySelectorAll('.tabs button').forEach(x=>x.setAttribute('aria-selected',x===b));rz()}));
 document.getElementById('zr').addEventListener('click',()=>{st[tab]={};ls.set('fz-zk',st);rz()});
 if(new Date().getHours()>=15){tab='e';document.querySelectorAll('.tabs button').forEach(x=>x.setAttribute('aria-selected',x.dataset.t==='e'))}
@@ -357,6 +408,7 @@ vg.addEventListener('click',e=>{const b=e.target.closest('[data-id]');if(!b)retu
 rv(0);
 
 /* مشاركة */
+{const u=location.href.split('#')[0];document.getElementById('wa').href='https://wa.me/?text='+encodeURIComponent('صدقة جارية عن المرحوم السيد فوزي عبد الحميد — اقرأ واستمع وادعُ له، ولك مثل أجره بإذن الله:\n'+u)}
 document.getElementById('cp').addEventListener('click',async()=>{const s=document.getElementById('shr');const u=location.href.split('#')[0];
  try{await navigator.clipboard.writeText('صدقة جارية عن المرحوم السيد فوزي عبد الحميد — اقرأ وادعُ له:\n'+u);s.textContent='تم نسخ الرابط — شاركه على واتساب ولك مثل أجره بإذن الله'}catch(e){s.textContent='انسخ الرابط من شريط العنوان: '+u}});
 }
